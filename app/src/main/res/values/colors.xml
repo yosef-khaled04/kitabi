@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="kitabi_primary">#137364</color>
+    <color name="kitabi_primary_light">#E2F1EE</color>
+    <color name="kitabi_navy">#1B365D</color>
+    <color name="kitabi_gold">#F2B84B</color>
+    <color name="kitabi_bg">#F7F9F8</color>
+    <color name="kitabi_input_bg">#FFFFFF</color>
+    <color name="kitabi_input_stroke">#E5E9EC</color>
+    <color name="kitabi_text_dark">#1A202C</color>
+    <color name="kitabi_text_muted">#718096</color>
 </resources>
