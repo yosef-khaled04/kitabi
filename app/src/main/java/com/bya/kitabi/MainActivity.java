@@ -1,26 +1,43 @@
 package com.bya.kitabi;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
+
+import com.bya.kitabi.databinding.ActivityMainBinding;
+import com.bya.kitabi.ui.auth.LoginActivity;
+import com.bya.kitabi.ui.auth.LoginViewModel;
 
 public class MainActivity extends AppCompatActivity {
+
+    private ActivityMainBinding binding;
+    private LoginViewModel loginViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-//            return insets;
-//        });
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
+        loginViewModel = new ViewModelProvider(this).get(LoginViewModel.class);
 
+        // عرض بريد المستخدم الحالي للتأكد من نجاح الجلسة
+        if (loginViewModel.getCurrentUser() != null) {
+            String email = loginViewModel.getCurrentUser().getEmail();
+            binding.tvWelcomeUser.setText("أهلاً بك:\n" + email);
+        }
+
+        binding.btnLogout.setOnClickListener(v -> {
+            loginViewModel.logout();
+            Toast.makeText(this, "تم تسجيل الخروج بنجاح", Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
     }
 }

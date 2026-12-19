@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">Kitabi</string>
+    <string name="app_name">كتابي</string>
+    <string name="login_title">أهلاً بعودتك</string>
+    <string name="login_subtitle">سجّل دخولك لمتابعة بيع وشراء الكتب</string>
+    <string name="email_label">البريد الإلكتروني</string>
+    <string name="email_hint">name@example.com</string>
+    <string name="password_label">كلمة المرور</string>
+    <string name="password_hint">••••••••</string>
+    <string name="forgot_password">نسيت كلمة المرور؟</string>
+    <string name="login_button">تسجيل الدخول</string>
+    <string name="no_account_prefix">ليس لديك حساب؟ </string>
+    <string name="create_account_action">أنشئ حساباً</string>
+    <string name="error_empty_email">يرجى إدخال البريد الإلكتروني</string>
+    <string name="error_invalid_email">صيغة البريد الإلكتروني غير صحيحة</string>
+    <string name="error_empty_password">يرجى إدخال كلمة المرور</string>
+    <string name="error_short_password">كلمة المرور يجب أن تكون 8 أحرف على الأقل</string>
 </resources>
