@@ -32,10 +32,7 @@ public class AuthRepository {
                     if (task.isSuccessful()) {
                         userLiveData.setValue(firebaseAuth.getCurrentUser());
                     } else {
-                        String message = (task.getException() != null)
-                                ? task.getException().getLocalizedMessage()
-                                : "فشل تسجيل الدخول، تأكد من صحة البيانات";
-                        errorLiveData.setValue(message);
+                        errorLiveData.setValue("البريد الإلكتروني أو كلمة المرور غير صحيحة");
                     }
                 });
     }
@@ -59,5 +56,10 @@ public class AuthRepository {
 
     public LiveData<Boolean> getLoadingLiveData() {
         return loadingLiveData;
+    }
+
+    public interface AuthCallback {
+        void onSuccess(FirebaseUser user);
+        void onError(String message);
     }
 }
