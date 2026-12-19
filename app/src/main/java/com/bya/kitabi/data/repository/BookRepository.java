@@ -6,6 +6,8 @@ import com.bya.kitabi.data.model.Book;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.util.ArrayList;
@@ -41,17 +43,25 @@ public class BookRepository {
                 .addOnFailureListener(callback::onFailure);
     }
 
-    public void getAllBooks(@NonNull BooksCallback callback) {
-        booksCollection
-                .get()
-                .addOnSuccessListener(querySnapshot -> {
+    public ListenerRegistration getAllBooks(@NonNull BooksCallback callback) {
+        return booksCollection
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .addSnapshotListener((snapshots, error) -> {
+                    if (error != null) {
+                        callback.onFailure(error);
+                        return;
+                    }
+                    if (snapshots == null) {
+                        callback.onSuccess(new ArrayList<>());
+                        return;
+                    }
+
                     List<Book> books = new ArrayList<>();
-                    for (QueryDocumentSnapshot doc : querySnapshot) {
+                    for (QueryDocumentSnapshot doc : snapshots) {
                         Book book = doc.toObject(Book.class);
                         books.add(book);
                     }
                     callback.onSuccess(books);
-                })
-                .addOnFailureListener(callback::onFailure);
+                });
     }
 }
