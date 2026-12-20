@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.bya.kitabi.MainActivity;
 import com.bya.kitabi.R;
 import com.bya.kitabi.databinding.ActivityLoginBinding;
+import com.bya.kitabi.ui.Registration.SignUpActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -42,8 +43,8 @@ public class LoginActivity extends AppCompatActivity {
         binding.btnLogin.setOnClickListener(v -> validateAndLogin());
 
         binding.tvGoToRegister.setOnClickListener(v -> {
-            // سيتم ربطها بشاشة RegisterActivity فور دمج عمل عبد الفتاح
-            Toast.makeText(this, "الانتقال إلى شاشة إنشاء الحساب", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(LoginActivity.this, SignUpActivity.class);
+            startActivity(intent);
         });
     }
 
