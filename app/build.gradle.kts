@@ -55,4 +55,7 @@ dependencies {
     // MVVM (ViewModel & LiveData)
     implementation("androidx.lifecycle:lifecycle-viewmodel:2.8.7")
     implementation("androidx.lifecycle:lifecycle-livedata:2.8.7")
+
+    testImplementation("junit:junit:4.13.2")
 }
+
