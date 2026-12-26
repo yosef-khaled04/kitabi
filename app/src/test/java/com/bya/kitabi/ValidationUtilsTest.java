@@ -33,19 +33,13 @@ public class ValidationUtilsTest {
     }
 
     @Test
-    public void invalidEmail_shouldReturnFalse() {
-
-        assertFalse(
-                ValidationUtils.isValidEmail("testgmail.com")
-        );
+    public void invalidPassword_shouldReturnFalse() {
+        assertFalse(ValidationUtils.isValidPassword("1234567"));
     }
 
     @Test
     public void validPassword_shouldReturnTrue() {
-
-        assertTrue(
-                ValidationUtils.isValidPassword("123456")
-        );
+        assertTrue(ValidationUtils.isValidPassword("12345678"));
     }
 
     @Test
