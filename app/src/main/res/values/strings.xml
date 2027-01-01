@@ -14,4 +14,16 @@
     <string name="error_invalid_email">صيغة البريد الإلكتروني غير صحيحة</string>
     <string name="error_empty_password">يرجى إدخال كلمة المرور</string>
     <string name="error_short_password">كلمة المرور يجب أن تكون 8 أحرف على الأقل</string>
+
+    <string name="signup_title">إنشاء حساب جديد</string>
+    <string name="signup_subtitle">انضم إلينا وابدأ رحلتك مع الكتب</string>
+    <string name="name_label">الاسم الكامل</string>
+    <string name="name_hint">أدخل اسمك الكامل</string>
+    <string name="whatsapp_label">رقم الواتساب</string>
+    <string name="whatsapp_hint">أدخل رقم الواتساب</string>
+    <string name="signup_button">إنشاء حساب</string>
+    <string name="error_invalid_name">يرجى إدخال الاسم</string>
+    <string name="error_invalid_phone">يرجى إدخال رقم واتساب صحيح</string>
+    <string name="error_signup_password">كلمة المرور يجب أن تكون 8 خانات على الأقل</string>
+    <string name="signup_success">تم إنشاء الحساب بنجاح</string>
 </resources>

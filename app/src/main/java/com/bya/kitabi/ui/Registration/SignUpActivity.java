@@ -1,28 +1,19 @@
+
 package com.bya.kitabi.ui.Registration;
-
-import android.os.Bundle;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-import com.bya.kitabi.MainActivity;
-import com.bya.kitabi.R;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.bya.kitabi.MainActivity;
 import com.bya.kitabi.R;
-import com.bya.kitabi.data.repository.AuthRepository;
-import com.bya.kitabi.utils.authUtils.ValidationUtils;
-import com.google.firebase.auth.FirebaseUser;
 
 public class SignUpActivity extends AppCompatActivity {
 
@@ -32,8 +23,9 @@ public class SignUpActivity extends AppCompatActivity {
     private EditText etPassword;
 
     private Button btnRegister;
+    private ProgressBar progressBar;
 
-    private AuthRepository authRepository;
+    private SignUpViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,108 +33,90 @@ public class SignUpActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_sign_up);
 
-        // Initialize views
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
         etWhatsApp = findViewById(R.id.etWhatsApp);
         etPassword = findViewById(R.id.etPassword);
 
         btnRegister = findViewById(R.id.btnRegister);
+        progressBar = findViewById(R.id.progressBar);
 
-        // Initialize repository
-        authRepository = new AuthRepository();
+        viewModel = new ViewModelProvider(this)
+                .get(SignUpViewModel.class);
 
-        // Register button
+        observeViewModel();
+
         btnRegister.setOnClickListener(v -> register());
     }
 
     private void register() {
 
         String name = etName.getText().toString().trim();
-
         String email = etEmail.getText().toString().trim();
-
         String whatsapp = etWhatsApp.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
 
-        String password = etPassword.getText().toString();
+        viewModel.register(name, email, whatsapp, password);
+    }
 
-        // Validate name
-        if (!ValidationUtils.isValidName(name)) {
+    private void observeViewModel() {
 
-            etName.setError("يرجى إدخال الاسم");
+        viewModel.getNameError().observe(this, error ->
+                etName.setError(error == null ? null : getString(error)));
 
-            return;
-        }
+        viewModel.getEmailError().observe(this, error ->
+                etEmail.setError(error == null ? null : getString(error)));
 
-        // Validate email
-        if (!ValidationUtils.isValidEmail(email)) {
+        viewModel.getPhoneError().observe(this, error ->
+                etWhatsApp.setError(error == null ? null : getString(error)));
 
-            etEmail.setError("يرجى إدخال بريد إلكتروني صحيح");
+        viewModel.getPasswordError().observe(this, error ->
+                etPassword.setError(error == null ? null : getString(error)));
 
-            return;
-        }
+        viewModel.getIsLoading().observe(this, isLoading -> {
 
-        // Validate phone
-        if (!ValidationUtils.isValidPhone(whatsapp)) {
+            boolean loading = Boolean.TRUE.equals(isLoading);
 
-            etWhatsApp.setError("يرجى إدخال رقم واتساب صحيح");
+            btnRegister.setEnabled(!loading);
 
-            return;
-        }
-
-        // Validate password
-        if (!ValidationUtils.isValidPassword(password)) {
-
-            etPassword.setError(
-                    "كلمة المرور يجب أن تكون 6 خانات على الأقل"
+            progressBar.setVisibility(
+                    loading ? View.VISIBLE : View.GONE
             );
+        });
 
-            return;
-        }
+        viewModel.getErrorMessage().observe(this, error -> {
 
-        // Disable button while registering
-        btnRegister.setEnabled(false);
+            if (error != null) {
+                Toast.makeText(
+                        this,
+                        error,
+                        Toast.LENGTH_LONG
+                ).show();
 
-        authRepository.register(
-                name,
-                email,
-                whatsapp,
-                password,
+                viewModel.clearErrorMessage();
+            }
+        });
 
-                new AuthRepository.AuthCallback() {
+        viewModel.getRegisterSuccess().observe(this, success -> {
 
-                    @Override
-                    public void onSuccess(FirebaseUser user) {
+            if (Boolean.TRUE.equals(success)) {
 
-                        Toast.makeText(
-                                SignUpActivity.this,
-                                "تم إنشاء الحساب بنجاح",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                viewModel.clearRegisterSuccess();
 
-                        // Navigate to Home
-                        Intent intent = new Intent(
-                                SignUpActivity.this,
-                                MainActivity.class
-                        );
+                Toast.makeText(
+                        this,
+                        R.string.signup_success,
+                        Toast.LENGTH_SHORT
+                ).show();
 
-                        startActivity(intent);
+                Intent intent = new Intent(
+                        SignUpActivity.this,
+                        MainActivity.class
+                );
 
-                        finish();
-                    }
-
-                    @Override
-                    public void onError(String errorMessage) {
-
-                        btnRegister.setEnabled(true);
-
-                        Toast.makeText(
-                                SignUpActivity.this,
-                                errorMessage,
-                                Toast.LENGTH_LONG
-                        ).show();
-                    }
-                }
-        );
+                startActivity(intent);
+                finish();
+            }
+        });
     }
 }

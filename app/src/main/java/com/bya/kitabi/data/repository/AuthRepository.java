@@ -122,7 +122,7 @@ public class AuthRepository {
                                 FirebaseAuthWeakPasswordException) {
 
                             callback.onError(
-                                    "كلمة المرور يجب أن تكون 6 خانات على الأقل"
+                                    "كلمة المرور يجب أن تكون 8 خانات على الأقل"
                             );
 
                         } else if (exception instanceof
