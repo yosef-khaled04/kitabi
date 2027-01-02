@@ -66,5 +66,8 @@ dependencies {
 
     // Supabase Storage (HTTP)
     implementation(libs.okhttp)
+
+    // Image Loading (Glide)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 }
 

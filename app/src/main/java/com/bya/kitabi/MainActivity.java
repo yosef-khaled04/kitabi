@@ -6,21 +6,42 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.bya.kitabi.databinding.ActivityMainBinding;
 import com.bya.kitabi.ui.auth.LoginActivity;
 import com.bya.kitabi.ui.auth.LoginViewModel;
+import com.bya.kitabi.ui.home.BookAdapter;
+import com.bya.kitabi.ui.home.HomeViewModel;
 
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
     private LoginViewModel loginViewModel;
+    private HomeViewModel homeViewModel;
+    private BookAdapter bookAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
+        bookAdapter = new BookAdapter();
+
+        binding.rvBooks.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvBooks.setAdapter(bookAdapter);
+
+        homeViewModel.getBooksLiveData().observe(this, books -> {
+            bookAdapter.setBooks(books);
+        });
+
+        homeViewModel.getErrorLiveData().observe(this, error -> {
+            if (error != null && !error.isEmpty()) {
+                Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
+            }
+        });
 
         loginViewModel = new ViewModelProvider(this).get(LoginViewModel.class);
 
@@ -39,5 +60,17 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        homeViewModel.startListeningToBooks();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        homeViewModel.stopListeningToBooks();
     }
 }
